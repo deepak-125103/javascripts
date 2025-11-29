@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- Assignment 2: Animal, Mammal, and Bird Classes -->
+    <Script>
+        class Animal {
+            constructor(name, age) {
+                this.name = name;
+                this.age = age;
+            }
+            makeSound() {
+                console.log(`${this.name} make a sound.`);
+            }
+        }
+
+        class Mammal extends Animal {
+            constructor(name, age, furcolor) {
+                super(name, age);
+                this.furcolor = furcolor;
+            }
+
+            makeSound() {
+                console.log(`${this.name} growls.`);
+            }
+        }
+
+
+        class Bird extends Animal {
+            constructor(name, age, wingSpan) {
+                super(name, age);
+                this.wingSpan = wingSpan;
+            }
+            makeSound() {
+                console.log(`${this.name} chirps.`);
+            }
+        }
+        const lion = new Mammal("lion", 5, "Golden");
+        const Sparrow = new Bird("Sparrow", 2, "small");
+        // lion.makeSound();
+
+        lion.makeSound();
+        Sparrow.makeSound();
+    </Script>
+</body>
+
+</html>

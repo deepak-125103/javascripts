@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+    <script>
+    function validateAge(age) {
+        try {
+          if (isNaN(age)) {
+            throw new Error("Age must be a number!");
+          } else if (age < 0 || age > 120) {
+            throw new Error("Age must be between 0 and 120.");
+          } else {
+            console.log("Age is valid:", age);
+          }
+        } catch (error) {
+          console.log("Error:", error.message);
+        }
+      }
+      
+      validateAge("twenty");  // Error: Age must be a number!
+      validateAge(150);       // Error: Age must be between 0 and 120.
+      validateAge(256);        // Age is valid: 25
+    </script>
+</body>
+</html>

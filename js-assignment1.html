@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <!-- Library and Book Classes -->
+
+    <script>
+        class library {
+            constructor() {
+
+            }
+
+            books = [];
+
+            addBook(title, author, year) {
+                let newBook = {title: title, author: author, year: year};
+                this.books.push(newBook);
+            }
+
+            removeBook(){
+                this.books.pop();
+            }
+
+            listBooks() {
+                let allBooks = this.books;
+                let records = allBooks.map(book => {
+                    return `${book.title} by ${book.author} (${book.year})`;
+                });
+                console.log(records);
+            }
+        }
+
+
+        const myLibrary = new library();
+
+        myLibrary.addBook('Concept of C++', 'Paulo Coelho', 1988);
+        myLibrary.addBook('Concept of C', 'Paulo Coelho', 1988);
+        myLibrary.addBook('Concept of C#', 'Paulo Coelho', 1988);
+
+        myLibrary.listBooks();
+
+
+
+
+    </script>
+</body>
+</html>

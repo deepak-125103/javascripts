@@ -1,0 +1,26 @@
+#clockcontainer{
+    border: double 10px black;
+    margin: auto;
+    background-color: aqua;
+    height: 40vw;  
+    width: 40vw;
+    background: url(clock-face-3-600nw-2319971331.webp) no-repeat;
+    background-size: 100%;
+    border-radius: 50%;
+}
+
+#hour, #minute, #second{
+    position: absolute;
+    background-color: black;
+    border-radius: 10px;
+}
+#hour{
+    width: 4px;
+    height: 34;
+}
+#minute{
+
+}
+#second{
+
+}

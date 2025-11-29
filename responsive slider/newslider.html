@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>slider</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        .slider {
+            margin: auto;
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .slider-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+           
+        }
+
+        .image-item {
+            min-width: 100%;
+            transition: opacity 0.5s ease;
+        }
+
+        .image-item img {
+            display: block;
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .slider-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            height: 100%;
+            /* opacity: 0.5; */
+        }
+
+        .slider-control.pre {
+            left: 10px;
+        }
+
+        .slider-control.next {
+            right: 10px;
+        }
+
+        .slider-indicators {
+            position: absolute;
+            left: 50%;
+            bottom: 10px;
+            transform: rotateX(-50%);
+            display: flex;
+            gap: 5px;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+
+        .indicator.active {
+            opacity: 1;
+            background-color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slider">
+        <!-- slider-item -->
+        <div class="slider-inner">
+            <div class="image-item active">
+                <img src="images/DP2.jpg" alt="Image 1">
+            </div>
+            <div class="image-item">
+                <img src="images/DP5.jpg" alt="Image 2">
+            </div>
+            <div class="image-item">
+                <img src="images/DP8.jpg" alt="Image 3">
+            </div>
+        </div>
+
+        <!-- controls -->
+        <button class="slider-control pre"></button>
+        <button class="slider-control next"></button>
+
+        <!-- indicator -->
+        <dsiv class="slider-indicators">
+            <span class="indicator active" data-index="0"></span>
+            <span class="indicator" data-index="1"></span>
+            <span class="indicator" data-index="2"></span>
+        </dsiv>
+    </div>
+
+    <script>
+        const slider = document.querySelector('.slider');
+        const sliderInner = document.querySelector('.slider-inner');
+        const items = document.querySelectorAll('.image-item');
+        const indicators = document.querySelector('.indicators');
+        const preButton = document.querySelector('.pre');
+        const nextButton = document.querySelector('.next');
+
+        let currentIndex = 0;
+
+        function updateSlider() {
+            sliderInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentIndex)
+            });
+        }
+
+        function nextslider() {
+            currentIndex = (currentIndex + 1) % items.length;
+            updateSlider();
+        }
+        function preslider() {
+            currentIndex = (currentIndex - 1 + items.length) % items.length;
+            console.log(currentIndex);
+            updateSlider();
+        }
+        
+        function goToSlider(index) {
+            currentIndex = index;
+            updateSlider();
+        }
+        preButton.addEventListener("click",preslider);
+        nextButton.addEventListener("click",nextslider);
+        
+
+        Indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => goToSlide(index));
+        });
+
+
+        // setInterval(nextslider, 2000);
+        setInterval(nextslider, 5000);
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+m <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <!-- Vehicle, Car, and Motorcycle Classes -->
+
+    <script>
+        class Vehicle {
+            constructor(make, model, year) {
+                this.make = make;
+                this.model = model;
+                this.year = year;
+            }
+
+            displayInfo() {
+                console.log(`${this.make} ${this.model} ${this.year}.`);
+            }
+        }
+
+        class Car extends Vehicle {
+            constructor(make, model, year, numDoors) {
+                super(make, model, year);  // Calls the parent class constructor
+                this.numDoors = numDoors;
+            }
+
+            displayInfo() {
+                console.log(`${this.make} ${this.model} ${this.year} - ${this.numDoors}.`);
+            }
+        }
+
+        class Motorcycle extends Vehicle {
+            constructor(make, model, year, hasSidecar) {
+                super(make, model, year);  // Calls the parent class constructor
+                this.hasSidecar = hasSidecar;
+            }
+
+            displayInfo() {
+                console.log(`${this.make} ${this.model} ${this.year} - ${this.hasSidecar}.`);
+            }
+        }
+
+
+
+
+        const manjeet_vehicle = new Motorcycle('Hero', 'Splendor', 2015, false);
+        const mukesh_vehicle = new Car('Tata', 'Tiago', 2024, 4);
+
+
+        manjeet_vehicle.displayInfo();
+        mukesh_vehicle.displayInfo();
+
+
+    </script>
+</body>
+
+</html>
